@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paisa Track | Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <h1>Paisa Track</h1>
+      <button id="themeBtn" class="icon-btn" aria-label="Switch light or dark mode">🌙</button>
+    </header>
+
+    <!-- Balance + totals (always at the top) -->
+    <section class="hero">
+      <p class="hero-label">Current balance</p>
+      <p class="hero-balance" id="balance">Rs 0</p>
+      <div class="hero-row">
+        <div class="stat income"><span>Total income</span><strong id="totalIncome">Rs 0</strong></div>
+        <div class="stat expense"><span>Total expense</span><strong id="totalExpense">Rs 0</strong></div>
+      </div>
+    </section>
+
+    <main class="grid">
+
+      <!-- Left column: form + chart -->
+      <div class="col">
+        <section class="card">
+          <h2 id="formTitle">Add an entry</h2>
+          <form id="entryForm" autocomplete="off">
+            <div class="type-switch">
+              <button type="button" class="type-btn active" data-type="expense">Expense</button>
+              <button type="button" class="type-btn" data-type="income">Income</button>
+            </div>
+
+            <label>Title
+              <input type="text" id="title" placeholder="e.g. Lunch at Bundu Khan" required maxlength="40">
+            </label>
+
+            <div class="two">
+              <label>Amount (Rs)
+                <input type="number" id="amount" placeholder="0" min="1" step="any" required>
+              </label>
+              <label>Date
+                <input type="date" id="date" required>
+              </label>
+            </div>
+
+            <label>Category
+              <select id="category"></select>
+            </label>
+
+            <button type="submit" class="primary" id="submitBtn">Add entry</button>
+            <button type="button" class="ghost" id="cancelBtn" hidden>Cancel editing</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Expenses by category</h2>
+          <div id="chart"></div>
+        </section>
+      </div>
+
+      <!-- Right column: search, filter, list -->
+      <section class="card list-card">
+        <h2>All entries</h2>
+        <div class="tools">
+          <input type="search" id="search" placeholder="Search by title">
+          <select id="filter" aria-label="Filter by category"></select>
+        </div>
+        <ul id="list" class="list"></ul>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
